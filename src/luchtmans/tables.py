@@ -1,5 +1,6 @@
 import decimal
 
+from django.db.models.functions import Lower
 from django.template.loader import render_to_string
 from django.urls import reverse_lazy
 from django.utils import formats
@@ -112,6 +113,12 @@ class PersonTable(UUIDMixin, TagsMixin, tables.Table):
         return format_html('<a href="{}">{} <i class="bi bi-box-arrow-up-right"></i></a>',
                            settings.WIKIDATA_URL.format(record.wikidata_id), record.wikidata_id)
 
+    def order_short_name(self, queryset, is_descending):
+        if is_descending:
+            return queryset.order_by(Lower('surname').desc()), True
+        else:
+            return queryset.order_by(Lower('surname').asc()), True
+
 
 class CollectionTable(UUIDMixin, tables.Table):
     client = tables.Column(linkify=('person_detail', [A("client_id")]), empty_values=(), verbose_name="Short name")
@@ -208,10 +215,10 @@ class EditionTable(UUIDMixin, TagsMixin, tables.Table):
     short_title = tables.Column(linkify=('edition_detail', [A("pk")]))
     uuid = tables.Column(empty_values=(), verbose_name="", orderable=False)
     persons = tables.TemplateColumn(template_name='luchtmans/components/person_links.html',
-                                    extra_context={'delimiter': ', '})
+                                    extra_context={'delimiter': ', '}, orderable=False)
     stcn_id = tables.Column(verbose_name=_("STCN ID"))
     work = tables.Column(linkify=('work_detail', [A("work_id")]))
-    years_of_publication = tables.Column(empty_values=(), orderable=False)
+    years_of_publication = tables.Column(empty_values=())
 
     class Meta:
         model = Edition
@@ -239,6 +246,10 @@ class EditionTable(UUIDMixin, TagsMixin, tables.Table):
     def render_stcn_id(self, record):
         return format_html('<a href="{}" title="{}" target="_blank">{} <i class="bi bi-box-arrow-up-right"></i></a>',
                            settings.STCN_URL.format(record.stcn_id), _("Show on data.cerl.org/stcn in a new tab/window"), record.stcn_id)
+
+    def order_years_of_publication(self, queryset, is_descending):
+        queryset = queryset.order_by(("-" if is_descending else "") + "year_of_publication_start")
+        return (queryset, True)
 
 
 class WorkTable(UUIDMixin, TagsMixin, tables.Table):
