@@ -424,7 +424,7 @@ class Edition(UUIDModel):
     )
     notes = models.TextField(_("notes"), blank=True)
     short_title = models.CharField(_("short title"), max_length=256)
-    work = models.ForeignKey(Work, on_delete=models.PROTECT, verbose_name=_("work"))
+    work = models.ForeignKey(Work, on_delete=models.PROTECT, verbose_name=_("work"), null=True, blank=True)
     tags = models.ManyToManyField(EditionTag, blank=True)
 
     class Meta:
