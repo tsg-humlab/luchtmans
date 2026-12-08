@@ -236,6 +236,7 @@ class WorkFilter(django_filters.FilterSet):
 
 
 class ItemFilter(django_filters.FilterSet):
+    transcription_full = django_filters.CharFilter(method='transcription_full_filter')
     collections = django_filters.ModelMultipleChoiceFilter(
         label=mark_safe(_("Collections")),
         queryset=Collection.objects.all(),
@@ -253,8 +254,12 @@ class ItemFilter(django_filters.FilterSet):
     class Meta:
         model = Item
         fields = [
+            'transcription_full',
             'collections',
             'date',
             'tags',
         ]
+
+    def transcription_full_filter(self, queryset, name, value):
+        return queryset.filter(and_or_to_q(value.strip(), 'transcription_full'))
 
