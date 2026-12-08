@@ -24,16 +24,18 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # FINAL #
 #########
 
-FROM python:3.14-alpine
+FROM alpine:latest
 
 ENV PATH="/app/.venv/bin:$PATH"
+ENV PYTHONPATH="/app/.venv/lib/python3.14/site-packages/"
 
 # Create the necessary directories
 WORKDIR /app/
 RUN mkdir /app/writable /app/staticfiles
 
 # Install dependencies
-RUN apk add --no-cache binutils proj gdal geos
+RUN apk --no-cache add binutils proj gdal geos
+RUN apk --no-cache add python3~3.14 --repository=http://dl-cdn.alpinelinux.org/alpine/edge/main
 
 # Make libraries findable for GeoDjango
 RUN ln -s $(ls -1 /usr/lib/libgeos.so.* | head -1) /usr/lib/libgeos.so \
@@ -47,10 +49,12 @@ RUN chmod +x /entrypoint.sh
 
 # Create the 'app' user
 RUN addgroup app && adduser -S -G app app && chown -R app:app /app
-USER app
 
 # Copy the compiled Python packages from 'builder'
 COPY --from=builder /app /app
+RUN ln -sf /usr/bin/python .venv/bin/python
+
 
 # RUN IT!
+USER app
 ENTRYPOINT ["/entrypoint.sh"]
