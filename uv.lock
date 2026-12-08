@@ -496,6 +496,7 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "requests" },
     { name = "sqlparse" },
+    { name = "tzdata" },
     { name = "urllib3" },
 ]
 
@@ -524,6 +525,7 @@ requires-dist = [
     { name = "python-dotenv", specifier = ">=1.2.2" },
     { name = "requests", specifier = ">=2.33.0" },
     { name = "sqlparse", specifier = ">=0.6.0" },
+    { name = "tzdata", specifier = ">=2025.2" },
     { name = "urllib3", specifier = ">=2.8.0" },
 ]
 
