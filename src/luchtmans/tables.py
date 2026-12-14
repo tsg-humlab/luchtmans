@@ -232,6 +232,9 @@ class EditionTable(UUIDMixin, TagsMixin, tables.Table):
             'years_of_publication',
             'tags',
         ]
+        
+    def render_short_title(self, record):
+        return str(record)
 
     def render_years_of_publication(self, record):
         return f'{record.year_of_publication_start or "?"} - {record.year_of_publication_end or "?"}'
