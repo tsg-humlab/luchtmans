@@ -426,6 +426,7 @@ class Edition(UUIDModel):
     short_title = models.CharField(_("short title"), max_length=256)
     work = models.ForeignKey(Work, on_delete=models.PROTECT, verbose_name=_("work"), null=True, blank=True)
     tags = models.ManyToManyField(EditionTag, blank=True)
+    format = models.ForeignKey(Format, on_delete=models.PROTECT, null=True, blank=True)
 
     class Meta:
         verbose_name = _("edition")

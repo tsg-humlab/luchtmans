@@ -163,7 +163,7 @@ class ReligionAdmin(TranslationAdmin):
     search_fields = ["name"]
 
 # Register empty admin classes in one go
-for model in [PersonWorkRelation, Format, PersonEditionRelation]:
+for model in [PersonWorkRelation, PersonEditionRelation]:
     base_class = TranslationAdmin if model.__base__ == UniqueNameModel else admin.ModelAdmin
     admin_class = type(model.__name__+'Admin', (base_class,), {})
     admin.site.register(model, admin_class)
@@ -257,10 +257,10 @@ class ExtraURLParamsRelatedFieldWidgetWrapper(RelatedFieldWidgetWrapper):
 @admin.register(Edition)
 class EditionAdmin(admin.ModelAdmin):
     list_display = ['title', 'person_list', 'edition_uncertain', 'years', 'place_of_publication_list', 'language_list',
-                    'volumes', 'stcn_genre_list', 'notes']
+                    'volumes', 'stcn_genre_list', 'format', 'notes']
     search_fields = ['short_title', 'title']
-    list_filter = ['edition_uncertain', 'places_of_publication', 'languages', 'stcn_genres', 'tags']
-    autocomplete_fields = ['places_of_publication', 'languages', 'stcn_genres', 'work', 'tags']
+    list_filter = ['edition_uncertain', 'places_of_publication', 'languages', 'stcn_genres', 'tags', 'format']
+    autocomplete_fields = ['places_of_publication', 'languages', 'stcn_genres', 'work', 'tags', 'format']
     inlines = [PersonInline]
 
     class Media:
@@ -352,4 +352,9 @@ class PersonTagAdmin(admin.ModelAdmin):
 
 @admin.register(WorkTag)
 class PersonTagAdmin(admin.ModelAdmin):
+    search_fields = ['name']
+
+
+@admin.register(Format)
+class FormatAdmin(admin.ModelAdmin):
     search_fields = ['name']
