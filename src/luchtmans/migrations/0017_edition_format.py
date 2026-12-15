@@ -7,14 +7,10 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("luchtmans", "0016_indbsettings"),
+        ("luchtmans", "0016_alter_edition_work"),
     ]
 
     operations = [
-        migrations.AlterModelOptions(
-            name="indbsettings",
-            options={"verbose_name_plural": "in db settings"},
-        ),
         migrations.AddField(
             model_name="edition",
             name="format",
