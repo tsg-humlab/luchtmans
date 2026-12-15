@@ -33,7 +33,7 @@ class TagsMixin:
         return format_html(' '.join([
             format_html('<span class="badge rounded-pill bg-secondary">{}</span>', tag)
             for tag in record.tags.all()
-        ]))
+        ]), args=None)
 
 
 class PersonTable(UUIDMixin, TagsMixin, tables.Table):
@@ -285,4 +285,4 @@ class WorkTable(UUIDMixin, TagsMixin, tables.Table):
                         reverse_lazy('admin:luchtmans_person_change', kwargs={'object_id': author.pk}),
                         _("Change author"), author)
             for author in record.authors.all()
-        ]))
+        ]), args=None)
