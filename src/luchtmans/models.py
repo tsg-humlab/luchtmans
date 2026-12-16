@@ -380,6 +380,7 @@ class PersonWorkRelation(UUIDModel):
 
 
 class Format(UniqueNameModel, UUIDModel):
+    short_name = models.CharField(_("short name"), max_length=256, unique=True, blank=True)
 
     class Meta:
         verbose_name = _("format")
