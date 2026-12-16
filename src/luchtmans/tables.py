@@ -231,6 +231,7 @@ class EditionTable(UUIDMixin, TagsMixin, tables.Table):
             'edition_uncertain',
             'places_of_publication',
             'languages',
+            'format',
             'volumes',
             'stcn_id',
             'stcn_genres',
