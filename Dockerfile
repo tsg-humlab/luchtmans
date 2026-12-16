@@ -8,7 +8,7 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 
 # Install system dependencies
 RUN apk add --no-cache g++ binutils proj-dev geos
-RUN apk --no-cache add gdal~3.13.3-r6 gdal-dev~3.13.3-r6 --repository=http://dl-cdn.alpinelinux.org/alpine/edge/community
+RUN apk --no-cache add gdal gdal-dev
 
 # Install project dependencies
 WORKDIR /app
@@ -37,7 +37,7 @@ RUN mkdir /app/writable /app/staticfiles
 # Install dependencies
 RUN apk --no-cache add binutils proj geos
 RUN apk --no-cache add python3~3.14 --repository=http://dl-cdn.alpinelinux.org/alpine/edge/main
-RUN apk --no-cache add gdal~3.13.3-r6 --repository=http://dl-cdn.alpinelinux.org/alpine/edge/community
+RUN apk --no-cache add gdal
 
 # Make libraries findable for GeoDjango
 RUN ln -s $(ls -1 /usr/lib/libgeos.so.* | head -1) /usr/lib/libgeos.so \
