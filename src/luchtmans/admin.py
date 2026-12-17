@@ -282,6 +282,7 @@ class EditionAdmin(admin.ModelAdmin):
 
     def get_form(self, request, obj=None, **kwargs):
         form = super().get_form(request, obj, **kwargs)
+        form.base_fields['title'].widget.attrs['class'] = 'vLargeTextField'
         self.add_url_extra_params(form, obj)
         return form
 
