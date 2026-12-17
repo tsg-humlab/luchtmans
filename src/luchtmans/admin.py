@@ -12,6 +12,7 @@ from django.forms.widgets import ChoiceWidget
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from django.utils import translation, html
+from django.template.loader import get_template
 from leaflet import DEFAULT_ZOOM
 
 from modeltranslation.admin import TranslationAdmin
@@ -262,9 +263,22 @@ class EditionAdmin(admin.ModelAdmin):
     list_filter = ['edition_uncertain', 'places_of_publication', 'languages', 'stcn_genres', 'tags', 'format']
     autocomplete_fields = ['places_of_publication', 'languages', 'stcn_genres', 'work', 'tags', 'format']
     inlines = [PersonInline]
+    fields = ['title', 'related_persons', 'stcn_id', 'edition_uncertain', 'year_of_publication_start', 'year_of_publication_end',
+              'places_of_publication', 'volumes', 'languages', 'stcn_genres', 'notes', 'short_title', 'work', 'tags', 'format']
+    readonly_fields = ['related_persons']
 
     class Media:
         js = ('update_url_parameters.js','update_url_parameters_edition_form.js')
+
+    def related_persons(self, *args, **kwargs):
+        context = getattr(self.response, 'context_data', None) or {}
+        inline = context['inline_admin_formset'] = context['inline_admin_formsets'].pop(0)
+        return get_template(inline.opts.template).render(context, self.request)
+
+    def render_change_form(self, request, *args, **kwargs):
+        self.request = request
+        self.response = super().render_change_form(request, *args, **kwargs)
+        return self.response
 
     def get_form(self, request, obj=None, **kwargs):
         form = super().get_form(request, obj, **kwargs)
