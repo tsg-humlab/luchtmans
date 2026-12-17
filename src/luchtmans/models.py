@@ -450,11 +450,19 @@ class Edition(UUIDModel):
         author = self.persons.filter(personeditionrelation__role=in_db_settings.EDITION_AUTHOR_ROLE).first()
         person_str = (f"{author.surname}{', '  if author.first_names else ''}{author.first_names}") \
             if author else _("Anonymous")
+            
+        publication_list = []
         producer = self.persons.filter(personeditionrelation__role=in_db_settings.EDITION_PRODUCER_ROLE).first()
+        publication_list.append(producer.surname if producer and producer.surname 
+                                else producer.short_name if producer and producer.short_name else 's.n.')
+        publication_list.append(str(self.places_of_publication.first() or 's.l.'))
+        publication_list.append(str(self.year_of_publication_start or 's.a.'))
+        if self.volumes:
+            publication_list.append(self.volumes)
+        if self.format and self.format.short_name:
+            publication_list.append(self.format.short_name)
 
-        return (f"{person_str} | {self.title} ({producer.surname if producer else 's.n.'}, "
-                f"{self.places_of_publication.first() or 's.l.'}, {self.year_of_publication_start or 's.a.'}"
-                f"{', ' if self.volumes else ''}{self.volumes})")
+        return (f"{person_str} | {self.title} ({', '.join(publication_list)})")
 
     def edition_and_work_persons(self):
         return self.persons.union(self.work.authors.all())
