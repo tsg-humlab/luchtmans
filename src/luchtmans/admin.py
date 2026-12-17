@@ -264,7 +264,8 @@ class EditionAdmin(admin.ModelAdmin):
     autocomplete_fields = ['places_of_publication', 'languages', 'stcn_genres', 'work', 'tags', 'format']
     inlines = [PersonInline]
     fields = ['title', 'related_persons', 'stcn_id', 'edition_uncertain', 'year_of_publication_start', 'year_of_publication_end',
-              'places_of_publication', 'volumes', 'languages', 'stcn_genres', 'notes', 'short_title', 'work', 'tags', 'format']
+              'places_of_publication', 'volumes', 'languages', 'number_sheets', 'stcn_genres', 'notes', 'short_title', 'work', 
+              'tags', 'format']
     readonly_fields = ['related_persons']
 
     class Media:

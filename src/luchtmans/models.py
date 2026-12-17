@@ -418,6 +418,7 @@ class Edition(UUIDModel):
         blank=True,
         verbose_name=_("languages")
     )
+    number_sheets = models.PositiveSmallIntegerField(_("number sheets"), blank=True, null=True)
     stcn_genres = models.ManyToManyField(
         STCNGenre,
         blank=True,

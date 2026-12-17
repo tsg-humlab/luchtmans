@@ -232,6 +232,7 @@ class EditionTable(UUIDMixin, TagsMixin, tables.Table):
             'places_of_publication',
             'languages',
             'format',
+            'number_sheets',
             'volumes',
             'stcn_id',
             'stcn_genres',
