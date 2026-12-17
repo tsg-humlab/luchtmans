@@ -457,8 +457,6 @@ class Edition(UUIDModel):
                                 else producer.short_name if producer and producer.short_name else 's.n.')
         publication_list.append(str(self.places_of_publication.first() or 's.l.'))
         publication_list.append(str(self.year_of_publication_start or 's.a.'))
-        if self.volumes:
-            publication_list.append(self.volumes)
         if self.format and self.format.short_name:
             publication_list.append(self.format.short_name)
 
